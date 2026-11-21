@@ -126,6 +126,11 @@ body {
     font-weight: 700;
 }
 
+.iot-controls .device-image {
+    max-height: 260px;
+    width: auto;
+}
+
 .btn { font-weight: 600; }
 .btn-success { --bs-btn-bg: #15803d; --bs-btn-border-color: #15803d; }
 .btn-danger { --bs-btn-bg: #dc2626; --bs-btn-border-color: #dc2626; }

@@ -1,53 +1,123 @@
-function Puzzle() {
-    const MIN_VAL = 1, MAX_VAL = 50;
-    const MAX_GUESS = Math.floor(Math.log2(MAX_VAL - MIN_VAL + 1)) + 1;
+document.addEventListener("DOMContentLoaded", function () {
+    const MIN_VAL = 1;
+    const MAX_VAL = 50;
+    const MAX_ATTEMPTS = 6;
+    const accessButton = document.getElementById("accessButton");
+    const resetButton = document.getElementById("resetButton");
+    const accessStatus = document.getElementById("accessStatus");
+    const iotControls = document.getElementById("iotControls");
 
-    var guesses = [], length = 0;
-    var num = MIN_VAL + Math.floor(Math.random() * (MAX_VAL - MIN_VAL + 1));
-    console.log(num);
+    if (!accessButton || !resetButton || !accessStatus || !iotControls) {
+        return;
+    }
 
-    while (length < MAX_GUESS) {
-        var guess = prompt(
-            "Enter Your " + (length + 1) + " Attempt (You Have " + (MAX_GUESS - length) + " Attempts):"
+    let targetNumber;
+    let validAttempts;
+    let accessGranted;
+    let accessTimer;
+
+    function setStatus(message) {
+        accessStatus.textContent = message;
+    }
+
+    function clearControls() {
+        window.clearTimeout(accessTimer);
+        iotControls.replaceChildren();
+        iotControls.hidden = true;
+    }
+
+    function showControls() {
+        const panel = document.createElement("fieldset");
+        panel.className = "alarm-panel";
+
+        const legend = document.createElement("legend");
+        legend.textContent = "IoT Device Control";
+
+        const image = document.createElement("img");
+        image.src = "media/architecture.png";
+        image.alt = "Smart Fridge IoT system";
+        image.className = "img-fluid rounded device-image mb-3";
+
+        const status = document.createElement("span");
+        status.className = "small text-secondary d-block mb-2";
+        status.setAttribute("role", "status");
+        status.setAttribute("aria-live", "polite");
+        status.textContent = "Device status: ON";
+
+        const onButton = document.createElement("button");
+        onButton.type = "button";
+        onButton.className = "btn btn-success me-2 mb-2";
+        onButton.textContent = "ON";
+        onButton.addEventListener("click", function () {
+            status.textContent = "Device status: ON";
+        });
+
+        const offButton = document.createElement("button");
+        offButton.type = "button";
+        offButton.className = "btn btn-danger mb-2";
+        offButton.textContent = "OFF";
+        offButton.addEventListener("click", function () {
+            status.textContent = "Device status: OFF";
+        });
+
+        panel.append(legend, image, status, onButton, offButton);
+        iotControls.appendChild(panel);
+        iotControls.hidden = false;
+    }
+
+    function resetGame() {
+        window.clearTimeout(accessTimer);
+        targetNumber = MIN_VAL + Math.floor(Math.random() * (MAX_VAL - MIN_VAL + 1));
+        validAttempts = 0;
+        accessGranted = false;
+        accessButton.disabled = false;
+        clearControls();
+        setStatus("Enter the access code to continue.");
+    }
+
+    function requestAccess() {
+        console.log("Target number (for testing):", targetNumber);
+        if (accessGranted || validAttempts >= MAX_ATTEMPTS) {
+            return;
+        }
+
+        const input = window.prompt(
+            "Enter an integer from " + MIN_VAL + " to " + MAX_VAL +
+            " (" + (MAX_ATTEMPTS - validAttempts) + " valid attempts remaining):"
         );
-        if (guess.length == 0) {
-            alert("Your Guess is not a Number");
-            continue;
+
+        if (input === null) {
+            return;
         }
-        var ok = true;
-        for (var i = 0; i < guess.length; i++) {
-            if (!('0' <= guess[i] && guess[i] <= '9')) {
-                ok = false;
-                break;
-            }
+
+        const guess = Number(input.trim());
+        if (!Number.isInteger(guess) || guess < MIN_VAL || guess > MAX_VAL) {
+            setStatus("Enter a valid integer from " + MIN_VAL + " to " + MAX_VAL + ".");
+            return;
         }
-        if (!ok) {
-            alert("Your Guess is not a Integer Number");
-            continue;
+
+        validAttempts++;
+        if (guess === targetNumber) {
+            accessGranted = true;
+            accessButton.disabled = true;
+            setStatus("Access granted.");
+            accessTimer = window.setTimeout(showControls, 1000);
+            return;
         }
-        guess = parseInt(guess);
-        if (!(MIN_VAL <= guess && guess <= MAX_VAL)) {
-            alert("Your Number is not in The Range [" + MIN_VAL + "," + MAX_VAL + "]");
-            continue;
+
+        if (validAttempts === MAX_ATTEMPTS) {
+            accessButton.disabled = true;
+            setStatus("Cannot Access the IoT Device!");
+            return;
         }
-        guesses.push(guess);
-        length++;
-        if (guess == num) {
-            break;
-        }
-        if (length < MAX_GUESS) {
-            if (guess < num) {
-                alert("Too Low!");
-            }
-            else {
-                alert("Too High!");
-            }
-        }
+
+        setStatus(
+            (guess < targetNumber ? "Too low. " : "Too high.") +
+            (MAX_ATTEMPTS - validAttempts) + " valid attempts remaining."
+        );
     }
-    if (guesses[length - 1] == num) {
-        alert("You Won!\nYour Guesses are: " + guesses.join(", "));
-    }
-    else {
-        alert("You Lost!\nYour Guesses are: " + guesses.join(", ") + "\nThe Correct Number is " + num);
-    }
-};
+
+    accessButton.addEventListener("click", requestAccess);
+    resetButton.addEventListener("click", resetGame);
+    resetGame();
+});

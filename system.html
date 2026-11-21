@@ -72,6 +72,25 @@
             </div>
             <div class="col-12">
                 <section class="content-card">
+                    <h2>Galileo Hardware Interface</h2>
+                    <p>The Node.js hardware adapter uses the MRAA API to map the refrigerator devices to Galileo pins.</p>
+                    <div class="table-responsive">
+                        <table class="table table-striped align-middle mb-0">
+                            <thead class="table-dark">
+                                <tr><th scope="col">Device</th><th scope="col">Interface</th><th scope="col">Direction</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Door reed switch</td><td>GPIO 2</td><td>Input</td></tr>
+                                <tr><td>Buzzer</td><td>GPIO 3</td><td>Output</td></tr>
+                                <tr><td>Status LED</td><td>GPIO 4</td><td>Output</td></tr>
+                                <tr><td>DS18B20 temperature sensor</td><td>1-Wire</td><td>Sensor input</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+            <div class="col-12">
+                <section class="content-card">
                     <h2>Dashboard</h2>
                     <div class="table-responsive">
                         <table class="table table-striped table-hover align-middle mb-0">
@@ -93,22 +112,14 @@
 
                     <fieldset class="control-panel mb-4">
                         <legend>Access</legend>
-                        <button class="btn btn-primary me-2 mb-2" onclick="Puzzle()">Access IoT Device</button>
+                        <button type="button" class="btn btn-primary me-2 mb-2" id="accessButton">Access IoT Device</button>
+                        <button type="button" class="btn btn-secondary me-2 mb-2" id="resetButton">Reset</button>
+                        <span id="accessStatus" class="small text-secondary" role="status" aria-live="polite">
+                            Enter the access code to continue.
+                        </span>
                     </fieldset>
 
-                    <fieldset class="alarm-panel mb-4">
-                        <legend>Alarm Command</legend>
-                        <button type="button" class="btn btn-success me-2 mb-2" id="alarmOnButton">Turn Alarm ON</button>
-                        <button type="button" class="btn btn-danger me-2 mb-2" id="alarmOffButton">Turn Alarm OFF</button>
-                        <span id="alarmDemoStatus" class="small text-secondary" role="status" aria-live="polite">Status: ON</span>
-                    </fieldset>
-
-                    <fieldset class="control-panel">
-                        <legend>Control the System</legend>
-                        <button type="button" class="btn btn-success me-2 mb-2" id="systemOnButton">Turn the System ON</button>
-                        <button type="button" class="btn btn-danger me-2 mb-2" id="systemOffButton">Turn the System OFF</button>
-                        <span id="systemDemoStatus" class="small text-secondary" role="status" aria-live="polite">Status: ON</span>
-                    </fieldset>
+                    <div id="iotControls" class="iot-controls" hidden></div>
                 </section>
             </div>
         </div>
@@ -120,29 +131,5 @@
 
     <script src="js/script.js"></script>
     <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        const alarmOffButton = document.getElementById("alarmOffButton");
-        const alarmOnButton = document.getElementById("alarmOnButton");
-        const alarmDemoStatus = document.getElementById("alarmDemoStatus");
-        const systemDemoStatus = document.getElementById("systemDemoStatus");
-
-        alarmOffButton.addEventListener("click", function () {
-            alarmDemoStatus.textContent = "Status: OFF";
-            // alarmOffButton.disabled = true;
-        });
-
-        alarmOnButton.addEventListener("click", function () {
-            alarmDemoStatus.textContent = "Status: ON";
-            // alarmOnButton.disabled = true;
-        });
-
-        document.getElementById("systemOnButton").addEventListener("click", function () {
-            systemDemoStatus.textContent = "Status: ON";
-        });
-
-        document.getElementById("systemOffButton").addEventListener("click", function () {
-            systemDemoStatus.textContent = "Status: OFF";
-        });
-    </script>
 </body>
 </html>

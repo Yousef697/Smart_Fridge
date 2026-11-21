@@ -41,6 +41,15 @@ Keep the terminal open while using the website. `lite-server` should open the si
 - Kept `css/style.css` for the project's custom colors and visual identity.
 - The system control buttons update demonstration text only; real hardware control needs a backend/API connection.
 
+## Galileo hardware adapter
+
+The [hardware/galileo.js](hardware/galileo.js) module contains the hardware boundary
+for an Intel Galileo deployment. It uses the MRAA Node.js API when `mraa` is
+available on the board and provides an explicit in-memory simulation when the
+site is run on a normal computer. The adapter maps the door reed switch to
+GPIO 2, the buzzer to GPIO 3, and the status LED to GPIO 4; adjust the options
+passed to `createSmartFridgeHardware` for a different wiring layout.
+
 ## Test responsive layout
 
 In Chrome or Edge, press F12, enable the device toolbar, and test narrow mobile, tablet, and desktop widths. Confirm that the navbar collapses on small screens, Home cards become 1 / 2 / 3 columns, and tables/images fit their containers.
