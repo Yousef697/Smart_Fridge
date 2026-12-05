@@ -112,14 +112,16 @@
 
                     <fieldset class="control-panel mb-4">
                         <legend>Access</legend>
-                        <button type="button" class="btn btn-primary me-2 mb-2" id="accessButton">Access IoT Device</button>
-                        <button type="button" class="btn btn-secondary me-2 mb-2" id="resetButton">Reset</button>
-                        <span id="accessStatus" class="small text-secondary" role="status" aria-live="polite">
-                            Enter the access code to continue.
-                        </span>
+                        <form action="localhost:3000" method="POST">
+                            <button type="button" class="btn btn-primary me-2 mb-2" id="accessButton">Access IoT Device</button>
+                            <button type="button" class="btn btn-secondary me-2 mb-2" id="resetButton">Reset</button>
+                            <span id="accessStatus" class="small text-secondary" role="status" aria-live="polite">
+                                Enter the access code to continue.
+                            </span>
+                            <div id="iotControls" class="iot-controls" hidden></div>
+                        </form>
                     </fieldset>
 
-                    <div id="iotControls" class="iot-controls" hidden></div>
                 </section>
             </div>
         </div>

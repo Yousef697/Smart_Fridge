@@ -43,19 +43,23 @@ document.addEventListener("DOMContentLoaded", function () {
         status.setAttribute("role", "status");
         status.setAttribute("aria-live", "polite");
         status.textContent = "Device status: ON";
-
-        const onButton = document.createElement("button");
-        onButton.type = "button";
+        
+        const onButton = document.createElement("input");
+        onButton.type = "submit";
         onButton.className = "btn btn-success me-2 mb-2";
         onButton.textContent = "ON";
+        onButton.formAction = '/SysON';
+        onButton.value = "ON";
         onButton.addEventListener("click", function () {
             status.textContent = "Device status: ON";
         });
-
-        const offButton = document.createElement("button");
-        offButton.type = "button";
+        
+        const offButton = document.createElement("input");
+        offButton.type = "submit";
         offButton.className = "btn btn-danger mb-2";
         offButton.textContent = "OFF";
+        offButton.formAction = '/SysOFF';
+        offButton.value = "OFF";
         offButton.addEventListener("click", function () {
             status.textContent = "Device status: OFF";
         });
